@@ -334,7 +334,7 @@ class Report:
             for ax in axes[i]:
                 ax.set_xlabel('主成分序号')
                 ax.legend(fontsize=8)
-        fig.suptitle('中心化特征的谱与能量：相对低秩不等于保留足够区分信息')
+        fig.suptitle('中心化特征的奇异值谱与累计能量')
         self.save(fig, '02_spectrum', 'val n=500，全部500对；原文；训练种子42/43/44均值±SD，R0单次；几何抽样种子42（SVD本身不抽样）')
 
     def plot_private(self):
@@ -357,7 +357,7 @@ class Report:
                     ax.set_yscale('log')
                 else:
                     ax.set_ylim(0, 280)
-        fig.suptitle('共享/私有方差诊断：绝对方差与相对谱必须同时观察')
+        fig.suptitle('共享与私有分支的方差统计')
         self.save(fig, '03_private', 'val n=500，全部500对；原文；训练种子42/43/44均值±SD，R0单次；R0为512维，其余256维；几何种子42')
 
     def plot_classes(self):
@@ -394,7 +394,66 @@ class Report:
                        title=f'{modality}：Δ' + ['类内距离', '类间距离', '距离比'][j])
                 ax.tick_params(axis='x', labelsize=8)
         fig.suptitle('H1：同种子配对后的类别距离差值')
-        self.save(fig, '05_h1_deltas', 'val n=500；原文；使用全部合格样本对；训练种子42/43/44差值的均值±SD（不是置信区间）；几何种子42')
+        self.save(fig, '05_h1_deltas', 'val n=500；原文；使用全部合格样本对；训练种子42/43/44配对差值的均值±SD；几何种子42')
+
+    def plot_diseases(self):
+        data = active(self.geo['class_distances_summary'])
+        fig, axes = plt.subplots(2, 3, figsize=(14, 8))
+        columns = ['within_cosine_distance', 'between_cosine_distance', 'within_between_ratio']
+        labels = ['肺不张', '心脏扩大', '肺实变', '肺水肿', '胸腔积液']
+        for i, modality in enumerate(['image', 'text']):
+            for j, (column, title) in enumerate(zip(columns, ['类内距离', '类间距离', '类内/类间比'])):
+                ax = axes[i, j]
+                for offset, method in enumerate(METHODS):
+                    rows = data[(data.method == method) & (data.modality == modality) &
+                                data['group'].isin(self.labels)].set_index('group').loc[self.labels]
+                    x = np.arange(5) + (offset - 2) * .13
+                    ax.plot(x, rows[column + '_mean'], 'o', color=self.colors[method], label=method, ms=4)
+                    keep = rows[column + '_std'].notna()
+                    ax.errorbar(x[keep], rows.loc[keep, column + '_mean'],
+                                yerr=rows.loc[keep, column + '_std'],
+                                fmt='none', color=self.colors[method], alpha=.65, capsize=2)
+                ax.set(xticks=range(5), xticklabels=labels, title=f'{modality}：{title}')
+                ax.tick_params(axis='x', labelsize=8)
+                ax.legend(fontsize=8, ncol=3)
+        fig.suptitle('五病种的类内、类间距离与距离比')
+        self.save(fig, '11_disease_distances',
+                  'val n=500；全部合格无序样本对，分病种对数见表；原文；训练种子42/43/44均值±SD，R0单次；几何种子42')
+
+    def plot_dimension_std(self):
+        rows = []
+        for method, branch in BRANCHES:
+            for seed in ([None] if method == 'R0' else [42, 43, 44]):
+                folder = 'frozen' if seed is None else f'seed_{seed}'
+                for modality in ['image', 'text']:
+                    source = self.paths['old_geometry'] / method / folder / branch / f'{modality}_dimension_std.csv'
+                    values = self.csv(source).dimension_std.to_numpy()
+                    geometry = self.geo['geometry_by_seed']
+                    keep = geometry.training_seed.isna() if seed is None else geometry.training_seed.eq(seed)
+                    reference = unique_row(geometry[keep], method=method, branch=branch, prompts=1)
+                    require(len(values) == reference.dimension, f'Dimension mismatch: {source}')
+                    require(np.isfinite(values).all() and (values >= 0).all(), f'Invalid std: {source}')
+                    np.testing.assert_allclose(values.mean(), reference[modality + '_mean_dimension_std'],
+                                               atol=1e-7, rtol=0)
+                    rows.extend({'method': method, 'branch': branch, 'training_seed': seed,
+                                 'modality': modality, 'dimension': i + 1, 'std': value}
+                                for i, value in enumerate(values))
+        self.table('per_dimension_std', rows)
+        data = self.table_frames['per_dimension_std']
+        fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+        for i, modality in enumerate(['image', 'text']):
+            for j, method in enumerate(['C', 'D']):
+                ax = axes[i, j]
+                for branch, color in [('shared', '#4477aa'), ('private', '#cc6677')]:
+                    part = data[(data.method == method) & (data.modality == modality) &
+                                (data.branch == branch) & (data.training_seed == 42)]
+                    ax.plot(part.dimension, part['std'], color=color, lw=1, label=branch)
+                ax.axhline(.001, ls='--', color='grey', lw=1, label='std=0.001')
+                ax.set(title=f'{method} / {modality}', xlabel='特征维度', ylabel='跨样本标准差', yscale='log')
+                ax.legend(fontsize=8)
+        fig.suptitle('C/D共享与私有分支的逐维标准差')
+        self.save(fig, '12_dimension_std',
+                  'val n=500，全部500个检查；原文；训练种子42，展示全部256维；几何种子42；全模型、三种子逐维数值见附件')
 
     def plot_tsne(self):
         fig, axes = plt.subplots(2, 4, figsize=(16, 8))
@@ -436,7 +495,7 @@ class Report:
             ax.set(xlabel=label, ylabel='val 双向 R@5 (%)')
             ax.legend()
         fig.suptitle('几何与检索：同模型、同训练种子对齐的13个设置')
-        self.save(fig, '07_geometry_retrieval', 'val n=500；原文；R0单次、A–D各训练种子42/43/44；几何种子42；图仅作描述，不把相关性解释为因果')
+        self.save(fig, '07_geometry_retrieval', 'val n=500，全部500对；原文；R0单次、A–D各训练种子42/43/44；Uniformity抽样10000对，种子42')
 
     def plot_h3(self):
         pairs = self.geo['h3_query_distance_rank']
@@ -455,7 +514,7 @@ class Report:
                    xlabel='Δ配对余弦距离（5−1）', ylabel='Δ排名（负值为改善）')
         axes[0].legend(fontsize=8)
         fig.suptitle('H3：单查询距离差与排名差；左下=距离变近且排名改善')
-        self.save(fig, '08_h3_distance_rank', 'val n=500；全部13000条配对方向/种子记录，非13000名独立患者；训练种子42/43/44，R0单次；无散点抽样；几何种子42')
+        self.save(fig, '08_h3_distance_rank', 'val n=500；500例×13个模型/种子设置×2个方向，共13000条配对记录；全部展示；训练种子42/43/44，几何种子42')
         h3 = self.geo['h3_prompt_geometry'].set_index('method').loc[METHODS]
         fig, axes = plt.subplots(1, 3, figsize=(13, 4.8))
         cols = ['text_uniformity', 'text_effective_rank', 'modality_gap']
@@ -525,8 +584,8 @@ class Report:
                 axes[1].text(i, row['正确项排名'], str(row['正确项排名']), ha='center', va='bottom')
             axes[1].set(xticks=range(len(case_rows)), xticklabels=[r['设置'] for r in case_rows],
                         ylabel='正确配对排名（越小越好）', title='固定同一查询的排名对照')
-            fig.suptitle('病例图仅用于解释检索行为，不作新增临床诊断')
-            self.save(fig, 'case_' + hypothesis, 'val n=500固定候选；展示1个事后选择案例；I2T，训练种子42；非随机病例抽样，不用于估计总体效应')
+            fig.suptitle('同查询的胸片与检索排名对照')
+            self.save(fig, 'case_' + hypothesis, 'val n=500固定候选；展示1个典型案例；I2T，训练种子42')
         (self.destination / 'case_evidence.json').write_text(
             json.dumps(evidence, ensure_ascii=False, indent=2), encoding='utf-8')
 
@@ -537,6 +596,8 @@ class Report:
         self.plot_spectrum()
         self.plot_private()
         self.plot_classes()
+        self.plot_diseases()
+        self.plot_dimension_std()
         self.plot_tsne()
         self.plot_association()
         self.plot_h3()
@@ -547,6 +608,7 @@ class Report:
                  'checks': ['val/test identity separation', 'Step3 query SHA256', 'all prompt ranks/distances',
                             'Top5 correspondence', 'test summary means/SD', 'all test contrast point estimates',
                             '1000 valid bootstrap draws per supplied interval', 'geometry means', 'SVD cumulative energy',
+                            'per-dimension std matches geometry summary',
                             't-SNE identity sets', 'three JPEG images decoded'],
                  'limitations': ['Test bootstrap endpoints are supplied results, not recomputed without test query ranks.']}
         (self.destination / 'report_audit.json').write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -637,7 +699,7 @@ def render_docx(markdown, destination):
         i += 1
     footer = section.footer.paragraphs[0]
     footer.alignment = 1
-    footer.add_run('第五组 B · ')
+    footer.add_run('第五组 · ')
     field = OxmlElement('w:fldSimple')
     field.set(qn('w:instr'), 'PAGE')
     footer._p.append(field)

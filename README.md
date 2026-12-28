@@ -2,11 +2,11 @@
 
 按课程说明书和分工组织实验，共用六个入口及 `configs/default.json`。第一组负责 Step 0，第二组负责 Step 1 训练，第三组负责 Step 1.4 筛选和 Step 2.2 提示集成，第四组负责 Step 2 统一评估，第五组负责 Step 3 表征分析。入口依赖整个 `mimic_pipeline/` 包。
 
-## 第五组 B · 两份文档与配套图表
+## 第五组 · 表征空间分析与假设校验
 
-交付位于授权工作区的 `outputs/Step3/report/`：`representation_analysis.docx` 为分析专章，`hypothesis_validation.docx` 为假设校验，均附 Markdown；`figures/`、`tables/` 和 `case_evidence.json` 为证据附件。不含 PPT、完整实验报告或文献综述。
+交付位于 `outputs/Step3/report/`：`representation_analysis.docx` 为第五组完整分析专章，`hypothesis_validation.docx` 为假设校验，均附 Markdown。内容覆盖几何指标、五病种与频数组距离、共享/私有方差、SVD、联合降维及三个同查询案例；`figures/`、`tables/` 和 `case_evidence.json` 为配套附件。
 
-只读取已有结果生成报告，无需模型权重或 PyTorch。Python 3.11/3.12 环境安装 `requirements-group5-report.txt`，并准备 Noto Sans CJK 中文字体。`inputs.json` 显式映射上传后被放平的 val/test 文件，不能将根目录的 test 指标误作 val 指标。
+报告生成使用 Python 3.11/3.12、`requirements-group5-report.txt` 和 Noto Sans CJK 中文字体。`inputs.json` 映射几何结果、逐维标准差、val 查询和 test 统计的实际文件路径。
 
 ```bash
 python -m pip install -r requirements-group5-report.txt

@@ -1,0 +1,222 @@
+[
+  {
+    "hypothesis": "H1",
+    "query_id": 50549548,
+    "method": "A",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 5,
+    "paired_distance": 0.34511446999999995,
+    "correct_similarity": 0.65488553,
+    "top1_id": 50364012,
+    "top1_similarity": 0.7295365333557129,
+    "top5_ids": [
+      50364012,
+      59890954,
+      54781713,
+      50037131,
+      50549548
+    ],
+    "correct_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present.",
+    "top1_report": "Emphysema is severe.  Mild pulmonary edema is new.\n \n Left lower lobe remains collapsed.  Mild to moderate bilateral pleural\n effusions are unchanged.  Right lower lobe is substantially consolidated or\n collapsed."
+  },
+  {
+    "hypothesis": "H1",
+    "query_id": 50549548,
+    "method": "B",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 1,
+    "paired_distance": 0.37543534999999995,
+    "correct_similarity": 0.62456465,
+    "top1_id": 50549548,
+    "top1_similarity": 0.6245646476745605,
+    "top5_ids": [
+      50549548,
+      50364012,
+      50814392,
+      59890954,
+      54781713
+    ],
+    "correct_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present.",
+    "top1_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present."
+  },
+  {
+    "hypothesis": "H1",
+    "query_id": 50549548,
+    "method": "C",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 2,
+    "paired_distance": 0.35564435000000005,
+    "correct_similarity": 0.64435565,
+    "top1_id": 50364012,
+    "top1_similarity": 0.6785670518875122,
+    "top5_ids": [
+      50364012,
+      50549548,
+      54781713,
+      59890954,
+      55474675
+    ],
+    "correct_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present.",
+    "top1_report": "Emphysema is severe.  Mild pulmonary edema is new.\n \n Left lower lobe remains collapsed.  Mild to moderate bilateral pleural\n effusions are unchanged.  Right lower lobe is substantially consolidated or\n collapsed."
+  },
+  {
+    "hypothesis": "H1",
+    "query_id": 50549548,
+    "method": "D",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 1,
+    "paired_distance": 0.4366574,
+    "correct_similarity": 0.5633426,
+    "top1_id": 50549548,
+    "top1_similarity": 0.5633425712585449,
+    "top5_ids": [
+      50549548,
+      54781713,
+      51233470,
+      50442137,
+      55933739
+    ],
+    "correct_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present.",
+    "top1_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present."
+  },
+  {
+    "hypothesis": "H2",
+    "query_id": 54959170,
+    "method": "A",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 128,
+    "paired_distance": 0.5739451,
+    "correct_similarity": 0.4260549,
+    "top1_id": 59890954,
+    "top1_similarity": 0.7371609210968018,
+    "top5_ids": [
+      59890954,
+      50364012,
+      54781713,
+      50158594,
+      57797193
+    ],
+    "correct_report": "Frontal and lateral views of the chest demonstrate low lung volumes. \n Retrocardiac consolidation is seen on the lateral view projecting over spine. \n Hilar and mediastinal silhouettes are unchanged.  Tortuous descending aorta is\n noted.  Aortic arch calcifications are seen.  Moderate cardiomegaly is stable.\n Mild pulmonary vascular congestion is present.  Eventration of the right\n hemidiaphragm is unchanged.",
+    "top1_report": "Severe cardiomegaly is minimally increased compared to ___.  Central\n vascular engorgement is mild with associated mild interstitial pulmonary\n edema.  Lungs are otherwise clear without dense consolidation.  Bilateral\n pleural effusions are trace.  There is no pneumothorax."
+  },
+  {
+    "hypothesis": "H2",
+    "query_id": 54959170,
+    "method": "B",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 119,
+    "paired_distance": 0.64163876,
+    "correct_similarity": 0.35836124,
+    "top1_id": 50549548,
+    "top1_similarity": 0.6183725595474243,
+    "top5_ids": [
+      50549548,
+      59890954,
+      50158594,
+      50814392,
+      54781713
+    ],
+    "correct_report": "Frontal and lateral views of the chest demonstrate low lung volumes. \n Retrocardiac consolidation is seen on the lateral view projecting over spine. \n Hilar and mediastinal silhouettes are unchanged.  Tortuous descending aorta is\n noted.  Aortic arch calcifications are seen.  Moderate cardiomegaly is stable.\n Mild pulmonary vascular congestion is present.  Eventration of the right\n hemidiaphragm is unchanged.",
+    "top1_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present."
+  },
+  {
+    "hypothesis": "H2",
+    "query_id": 54959170,
+    "method": "C",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 83,
+    "paired_distance": 0.5542944000000001,
+    "correct_similarity": 0.4457056,
+    "top1_id": 59890954,
+    "top1_similarity": 0.6405568718910217,
+    "top5_ids": [
+      59890954,
+      50158594,
+      50364012,
+      54781713,
+      50549548
+    ],
+    "correct_report": "Frontal and lateral views of the chest demonstrate low lung volumes. \n Retrocardiac consolidation is seen on the lateral view projecting over spine. \n Hilar and mediastinal silhouettes are unchanged.  Tortuous descending aorta is\n noted.  Aortic arch calcifications are seen.  Moderate cardiomegaly is stable.\n Mild pulmonary vascular congestion is present.  Eventration of the right\n hemidiaphragm is unchanged.",
+    "top1_report": "Severe cardiomegaly is minimally increased compared to ___.  Central\n vascular engorgement is mild with associated mild interstitial pulmonary\n edema.  Lungs are otherwise clear without dense consolidation.  Bilateral\n pleural effusions are trace.  There is no pneumothorax."
+  },
+  {
+    "hypothesis": "H2",
+    "query_id": 54959170,
+    "method": "D",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 78,
+    "paired_distance": 0.7330052300000001,
+    "correct_similarity": 0.26699477,
+    "top1_id": 50549548,
+    "top1_similarity": 0.5278104543685913,
+    "top5_ids": [
+      50549548,
+      50158594,
+      54781713,
+      51699413,
+      59329563
+    ],
+    "correct_report": "Frontal and lateral views of the chest demonstrate low lung volumes. \n Retrocardiac consolidation is seen on the lateral view projecting over spine. \n Hilar and mediastinal silhouettes are unchanged.  Tortuous descending aorta is\n noted.  Aortic arch calcifications are seen.  Moderate cardiomegaly is stable.\n Mild pulmonary vascular congestion is present.  Eventration of the right\n hemidiaphragm is unchanged.",
+    "top1_report": "Mild to moderate cardiomegaly appears slightly increased in size compared to\n the prior study.  Moderate pulmonary edema is substantially worse in the\n interval with moderate to large bilateral pleural effusions, right greater\n than left.  Bibasilar airspace opacities, more pronounced on the right, likely\n reflect areas of compressive atelectasis though infection is not excluded.  No\n pneumothorax is present."
+  },
+  {
+    "hypothesis": "H3",
+    "query_id": 51055127,
+    "method": "B",
+    "prompts": 1,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 3,
+    "paired_distance": 0.41652690000000003,
+    "correct_similarity": 0.5834731,
+    "top1_id": 50149837,
+    "top1_similarity": 0.6070540547370911,
+    "top5_ids": [
+      50149837,
+      50018247,
+      51055127,
+      51109926,
+      57893322
+    ],
+    "correct_report": "Concern for developing right upper lobe and unchanged left lower lobe\n opacities concerning for multifocal infectious process.",
+    "top1_report": "Status post right vats biopsy.  A right chest tube is in correct position. \n The pre-existing parenchymal opacities on the right are equally widespread as\n on the previous examination. Calcified lymph node in the right paratracheal\n region. The opacities on the left are constant. However, in the interval, a\n small left pleural effusion has newly occurred.  Normal size of the cardiac\n silhouette.  Unchanged correct position of a right pleural drain."
+  },
+  {
+    "hypothesis": "H3",
+    "query_id": 51055127,
+    "method": "B",
+    "prompts": 5,
+    "seed": 42,
+    "direction": "I2T",
+    "rank": 2,
+    "paired_distance": 0.42045856000000004,
+    "correct_similarity": 0.57954144,
+    "top1_id": 50149837,
+    "top1_similarity": 0.6107258796691895,
+    "top5_ids": [
+      50149837,
+      51055127,
+      51109926,
+      50018247,
+      57893322
+    ],
+    "correct_report": "Concern for developing right upper lobe and unchanged left lower lobe\n opacities concerning for multifocal infectious process.",
+    "top1_report": "Status post right vats biopsy.  A right chest tube is in correct position. \n The pre-existing parenchymal opacities on the right are equally widespread as\n on the previous examination. Calcified lymph node in the right paratracheal\n region. The opacities on the left are constant. However, in the interval, a\n small left pleural effusion has newly occurred.  Normal size of the cardiac\n silhouette.  Unchanged correct position of a right pleural drain."
+  }
+]

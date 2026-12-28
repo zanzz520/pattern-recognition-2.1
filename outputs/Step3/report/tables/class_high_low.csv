@@ -1,0 +1,21 @@
+﻿方法,分组,模态,类内距离,类间距离,类内/类间
+R0,high_frequency,image,0.042,0.043,0.967
+R0,low_frequency,image,0.040,0.046,0.860
+R0,high_frequency,text,0.003,0.003,0.982
+R0,low_frequency,text,0.003,0.003,1.058
+A,high_frequency,image,0.361 ± 0.048,0.374 ± 0.055,0.968 ± 0.018
+A,low_frequency,image,0.331 ± 0.048,0.401 ± 0.058,0.827 ± 0.016
+A,high_frequency,text,0.263 ± 0.048,0.272 ± 0.052,0.968 ± 0.016
+A,low_frequency,text,0.242 ± 0.045,0.283 ± 0.054,0.855 ± 0.004
+B,high_frequency,image,0.400 ± 0.088,0.412 ± 0.090,0.969 ± 0.004
+B,low_frequency,image,0.389 ± 0.082,0.451 ± 0.097,0.863 ± 0.020
+B,high_frequency,text,0.303 ± 0.139,0.312 ± 0.151,0.977 ± 0.025
+B,low_frequency,text,0.283 ± 0.114,0.324 ± 0.147,0.885 ± 0.042
+C,high_frequency,image,0.473 ± 0.122,0.497 ± 0.133,0.953 ± 0.011
+C,low_frequency,image,0.431 ± 0.113,0.530 ± 0.139,0.813 ± 0.008
+C,high_frequency,text,0.356 ± 0.064,0.377 ± 0.073,0.944 ± 0.013
+C,low_frequency,text,0.315 ± 0.051,0.380 ± 0.069,0.831 ± 0.024
+D,high_frequency,image,0.421 ± 0.099,0.435 ± 0.103,0.968 ± 0.002
+D,low_frequency,image,0.421 ± 0.097,0.481 ± 0.110,0.875 ± 0.019
+D,high_frequency,text,0.343 ± 0.126,0.356 ± 0.134,0.966 ± 0.010
+D,low_frequency,text,0.312 ± 0.112,0.363 ± 0.132,0.859 ± 0.005

@@ -1,0 +1,111 @@
+﻿方法,分组,模态,类内距离,类间距离,类内/类间
+R0,high_frequency,image,0.042,0.043,0.967
+R0,middle_frequency,image,0.036,0.044,0.816
+R0,low_frequency,image,0.040,0.046,0.860
+R0,Atelectasis,image,0.040,0.043,0.927
+R0,Cardiomegaly,image,0.039,0.045,0.872
+R0,Consolidation,image,0.039,0.044,0.902
+R0,Edema,image,0.038,0.048,0.793
+R0,Pleural Effusion,image,0.036,0.044,0.816
+R0,only_high_frequency,image,0.039,0.043,0.904
+R0,only_low_frequency,image,0.035,0.043,0.811
+R0,both_high_and_low,image,0.042,0.051,0.826
+R0,high_frequency,text,0.003,0.003,0.982
+R0,middle_frequency,text,0.003,0.003,1.039
+R0,low_frequency,text,0.003,0.003,1.058
+R0,Atelectasis,text,0.003,0.003,0.879
+R0,Cardiomegaly,text,0.003,0.003,1.012
+R0,Consolidation,text,0.004,0.004,1.090
+R0,Edema,text,0.004,0.003,1.105
+R0,Pleural Effusion,text,0.003,0.003,1.039
+R0,only_high_frequency,text,0.003,0.003,0.936
+R0,only_low_frequency,text,0.003,0.003,0.970
+R0,both_high_and_low,text,0.004,0.004,1.048
+A,high_frequency,image,0.361 ± 0.048,0.374 ± 0.055,0.968 ± 0.018
+A,middle_frequency,image,0.318 ± 0.055,0.387 ± 0.059,0.821 ± 0.041
+A,low_frequency,image,0.331 ± 0.048,0.401 ± 0.058,0.827 ± 0.016
+A,Atelectasis,image,0.352 ± 0.049,0.376 ± 0.056,0.938 ± 0.025
+A,Cardiomegaly,image,0.323 ± 0.041,0.384 ± 0.053,0.844 ± 0.027
+A,Consolidation,image,0.327 ± 0.059,0.365 ± 0.061,0.896 ± 0.023
+A,Edema,image,0.301 ± 0.040,0.420 ± 0.058,0.718 ± 0.016
+A,Pleural Effusion,image,0.318 ± 0.055,0.387 ± 0.059,0.821 ± 0.041
+A,only_high_frequency,image,0.338 ± 0.045,0.373 ± 0.055,0.908 ± 0.014
+A,only_low_frequency,image,0.299 ± 0.035,0.375 ± 0.056,0.800 ± 0.027
+A,both_high_and_low,image,0.346 ± 0.051,0.441 ± 0.061,0.783 ± 0.024
+A,high_frequency,text,0.263 ± 0.048,0.272 ± 0.052,0.968 ± 0.016
+A,middle_frequency,text,0.254 ± 0.047,0.283 ± 0.054,0.898 ± 0.024
+A,low_frequency,text,0.242 ± 0.045,0.283 ± 0.054,0.855 ± 0.004
+A,Atelectasis,text,0.249 ± 0.043,0.276 ± 0.052,0.906 ± 0.023
+A,Cardiomegaly,text,0.256 ± 0.048,0.276 ± 0.052,0.931 ± 0.017
+A,Consolidation,text,0.199 ± 0.042,0.270 ± 0.052,0.737 ± 0.034
+A,Edema,text,0.260 ± 0.047,0.288 ± 0.054,0.904 ± 0.024
+A,Pleural Effusion,text,0.254 ± 0.047,0.283 ± 0.054,0.898 ± 0.024
+A,only_high_frequency,text,0.266 ± 0.048,0.274 ± 0.052,0.970 ± 0.016
+A,only_low_frequency,text,0.300 ± 0.054,0.285 ± 0.053,1.057 ± 0.018
+A,both_high_and_low,text,0.193 ± 0.037,0.278 ± 0.055,0.694 ± 0.010
+B,high_frequency,image,0.400 ± 0.088,0.412 ± 0.090,0.969 ± 0.004
+B,middle_frequency,image,0.384 ± 0.093,0.435 ± 0.092,0.881 ± 0.028
+B,low_frequency,image,0.389 ± 0.082,0.451 ± 0.097,0.863 ± 0.020
+B,Atelectasis,image,0.405 ± 0.087,0.417 ± 0.092,0.971 ± 0.004
+B,Cardiomegaly,image,0.350 ± 0.077,0.416 ± 0.091,0.841 ± 0.009
+B,Consolidation,image,0.390 ± 0.077,0.420 ± 0.091,0.930 ± 0.021
+B,Edema,image,0.354 ± 0.077,0.471 ± 0.101,0.752 ± 0.028
+B,Pleural Effusion,image,0.384 ± 0.093,0.435 ± 0.092,0.881 ± 0.028
+B,only_high_frequency,image,0.365 ± 0.083,0.410 ± 0.090,0.890 ± 0.008
+B,only_low_frequency,image,0.341 ± 0.073,0.423 ± 0.093,0.807 ± 0.020
+B,both_high_and_low,image,0.410 ± 0.087,0.498 ± 0.104,0.824 ± 0.015
+B,high_frequency,text,0.303 ± 0.139,0.312 ± 0.151,0.977 ± 0.025
+B,middle_frequency,text,0.284 ± 0.113,0.324 ± 0.150,0.894 ± 0.059
+B,low_frequency,text,0.283 ± 0.114,0.324 ± 0.147,0.885 ± 0.042
+B,Atelectasis,text,0.296 ± 0.127,0.320 ± 0.153,0.938 ± 0.047
+B,Cardiomegaly,text,0.281 ± 0.131,0.314 ± 0.152,0.903 ± 0.020
+B,Consolidation,text,0.256 ± 0.130,0.313 ± 0.147,0.808 ± 0.030
+B,Edema,text,0.289 ± 0.108,0.328 ± 0.146,0.899 ± 0.061
+B,Pleural Effusion,text,0.284 ± 0.113,0.324 ± 0.150,0.894 ± 0.059
+B,only_high_frequency,text,0.304 ± 0.143,0.314 ± 0.152,0.971 ± 0.014
+B,only_low_frequency,text,0.337 ± 0.127,0.323 ± 0.142,1.061 ± 0.067
+B,both_high_and_low,text,0.231 ± 0.101,0.322 ± 0.152,0.724 ± 0.025
+C,high_frequency,image,0.473 ± 0.122,0.497 ± 0.133,0.953 ± 0.011
+C,middle_frequency,image,0.429 ± 0.115,0.515 ± 0.140,0.833 ± 0.018
+C,low_frequency,image,0.431 ± 0.113,0.530 ± 0.139,0.813 ± 0.008
+C,Atelectasis,image,0.464 ± 0.123,0.500 ± 0.133,0.929 ± 0.011
+C,Cardiomegaly,image,0.422 ± 0.108,0.505 ± 0.132,0.836 ± 0.004
+C,Consolidation,image,0.434 ± 0.121,0.491 ± 0.139,0.883 ± 0.025
+C,Edema,image,0.389 ± 0.101,0.551 ± 0.140,0.705 ± 0.004
+C,Pleural Effusion,image,0.429 ± 0.115,0.515 ± 0.140,0.833 ± 0.018
+C,only_high_frequency,image,0.446 ± 0.117,0.496 ± 0.133,0.899 ± 0.008
+C,only_low_frequency,image,0.392 ± 0.107,0.503 ± 0.134,0.780 ± 0.007
+C,both_high_and_low,image,0.444 ± 0.110,0.573 ± 0.147,0.775 ± 0.012
+C,high_frequency,text,0.356 ± 0.064,0.377 ± 0.073,0.944 ± 0.013
+C,middle_frequency,text,0.329 ± 0.050,0.389 ± 0.072,0.851 ± 0.035
+C,low_frequency,text,0.315 ± 0.051,0.380 ± 0.069,0.831 ± 0.024
+C,Atelectasis,text,0.339 ± 0.058,0.385 ± 0.073,0.883 ± 0.020
+C,Cardiomegaly,text,0.333 ± 0.061,0.378 ± 0.073,0.882 ± 0.011
+C,Consolidation,text,0.286 ± 0.058,0.363 ± 0.069,0.787 ± 0.016
+C,Edema,text,0.324 ± 0.047,0.385 ± 0.069,0.847 ± 0.036
+C,Pleural Effusion,text,0.329 ± 0.050,0.389 ± 0.072,0.851 ± 0.035
+C,only_high_frequency,text,0.363 ± 0.067,0.380 ± 0.073,0.956 ± 0.010
+C,only_low_frequency,text,0.382 ± 0.059,0.377 ± 0.069,1.015 ± 0.033
+C,both_high_and_low,text,0.252 ± 0.042,0.380 ± 0.070,0.664 ± 0.022
+D,high_frequency,image,0.421 ± 0.099,0.435 ± 0.103,0.968 ± 0.002
+D,middle_frequency,image,0.407 ± 0.109,0.460 ± 0.112,0.880 ± 0.026
+D,low_frequency,image,0.421 ± 0.097,0.481 ± 0.110,0.875 ± 0.019
+D,Atelectasis,image,0.421 ± 0.102,0.438 ± 0.103,0.961 ± 0.011
+D,Cardiomegaly,image,0.376 ± 0.091,0.441 ± 0.102,0.852 ± 0.013
+D,Consolidation,image,0.424 ± 0.100,0.450 ± 0.110,0.944 ± 0.012
+D,Edema,image,0.385 ± 0.090,0.501 ± 0.111,0.767 ± 0.023
+D,Pleural Effusion,image,0.407 ± 0.109,0.460 ± 0.112,0.880 ± 0.026
+D,only_high_frequency,image,0.383 ± 0.092,0.432 ± 0.102,0.886 ± 0.004
+D,only_low_frequency,image,0.369 ± 0.081,0.452 ± 0.105,0.819 ± 0.035
+D,both_high_and_low,image,0.442 ± 0.103,0.529 ± 0.118,0.836 ± 0.012
+D,high_frequency,text,0.343 ± 0.126,0.356 ± 0.134,0.966 ± 0.010
+D,middle_frequency,text,0.315 ± 0.108,0.367 ± 0.136,0.865 ± 0.029
+D,low_frequency,text,0.312 ± 0.112,0.363 ± 0.132,0.859 ± 0.005
+D,Atelectasis,text,0.331 ± 0.119,0.364 ± 0.137,0.914 ± 0.021
+D,Cardiomegaly,text,0.321 ± 0.119,0.358 ± 0.135,0.898 ± 0.008
+D,Consolidation,text,0.290 ± 0.117,0.350 ± 0.127,0.817 ± 0.056
+D,Edema,text,0.316 ± 0.108,0.367 ± 0.133,0.867 ± 0.024
+D,Pleural Effusion,text,0.315 ± 0.108,0.367 ± 0.136,0.865 ± 0.029
+D,only_high_frequency,text,0.346 ± 0.126,0.358 ± 0.134,0.969 ± 0.012
+D,only_low_frequency,text,0.363 ± 0.113,0.359 ± 0.125,1.024 ± 0.049
+D,both_high_and_low,text,0.260 ± 0.105,0.367 ± 0.142,0.702 ± 0.020

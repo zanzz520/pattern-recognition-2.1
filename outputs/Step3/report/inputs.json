@@ -1,0 +1,19 @@
+{
+  "geometry": "outputs/Step3",
+  "old_geometry": "outputs/Step1/geometry",
+  "val_index": "outputs/indices/val.csv",
+  "test_index": "outputs/indices/test.csv",
+  "label_names": "outputs/indices/label_names.json",
+  "frequency_groups": "outputs/indices/frequency_groups.json",
+  "val_queries": "outputs/query_ranks.csv",
+  "val_top5": "outputs/top5.csv",
+  "test_metrics": "outputs/metrics.csv",
+  "test_summary": "outputs/summary.csv",
+  "test_paired": "outputs/paired.csv",
+  "test_analysis": "outputs/analysis.md",
+  "cases": [
+    {"hypothesis": "H1", "query_id": 50549548, "image": "outputs/50549548.jpg"},
+    {"hypothesis": "H2", "query_id": 54959170, "image": "outputs/54959170.jpg"},
+    {"hypothesis": "H3", "query_id": 51055127, "image": "outputs/51055127.jpg"}
+  ]
+}

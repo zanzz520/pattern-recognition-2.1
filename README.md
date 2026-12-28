@@ -15,7 +15,7 @@ python -m mimic_pipeline.group5_report --render-documents
 python -m unittest discover -s tests -p 'test_group5_report.py' -v
 ```
 
-第一条生成命令仅写入报告子目录，不覆盖 Step3 原始 CSV 或旧几何图；第二条将该目录中的两份 `*.template.md` 与自动生成的数值表合成为 Markdown/Word。输入材料、正文模板与病例留在工作区，不纳入源码提交。可用 `--inputs` 和 `--destination` 显式指定输入映射与报告目录。
+第一条生成命令仅写入报告子目录，不覆盖 Step3 原始 CSV 或旧几何图；第二条将该目录中的两份 `*.template.md` 与自动生成的数值表合成为 Markdown/Word。本次按用户明确要求，将 `outputs/Step3/report/` 的文档、模板、图表与病例附件一并纳入 Git；不改变其他输出目录的忽略规则，病例材料仍仅限获授权成员使用。可用 `--inputs` 和 `--destination` 显式指定输入映射与报告目录。
 
 ## 便携包使用方法
 

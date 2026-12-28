@@ -51,4 +51,4 @@ val 用于开发、早停及固定集合的几何分析；test 用于最终报�
 - [主要差值区间图](outputs/Step3/report/figures/10_test_intervals.png) · [完整检索差值表](outputs/Step3/report/tables/test_effects.csv)
 - [输入路径映射](outputs/Step3/report/inputs.json) · [输入哈希与核对范围](outputs/Step3/report/report_audit.json)
 
-报告正文和病例附件保留在授权工作区的忽略目录。本交付不含PPT、完整实验报告或文献综述。上传后部分文件位于outputs根目录：metrics/summary/paired为test，query_ranks/top5为val，读取时按内容区分集合。
+本次按用户明确要求将报告正文和病例附件所在的outputs/Step3/report/一并纳入Git，病例材料仍仅限获授权成员使用。本交付不含PPT、完整实验报告或文献综述。上传后部分文件位于outputs根目录：metrics/summary/paired为test，query_ranks/top5为val，读取时按内容区分集合。

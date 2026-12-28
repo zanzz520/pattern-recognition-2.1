@@ -1,0 +1,12 @@
+﻿类别/分组,阳性检查数,类内对数,类间对数,多病比例(%)
+high_frequency,96,4560,4062,44.8
+middle_frequency,53,1378,2720,64.2
+low_frequency,33,528,2016,72.7
+Atelectasis,56,1540,3017,53.6
+Cardiomegaly,48,1128,2958,43.8
+Consolidation,11,55,730,81.8
+Edema,25,300,1561,72.0
+Pleural Effusion,53,1378,2720,64.2
+only_high_frequency,77,2926,3806,31.2
+only_low_frequency,14,91,1294,35.7
+both_high_and_low,19,171,802,100.0

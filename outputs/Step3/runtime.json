@@ -1,0 +1,8 @@
+{
+  "split": "val",
+  "runs": 32,
+  "cpu_seconds": 29.640625,
+  "elapsed_seconds": 26.695515700004762,
+  "peak_cuda_memory_mib": null,
+  "device": "cpu"
+}

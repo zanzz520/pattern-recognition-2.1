@@ -1,0 +1,190 @@
+{
+  "split": "val",
+  "samples": 500,
+  "config_sha256": "29e7d6454b2e44f416d9cc1841c5d944139e9a162193bcbbc454b5f6894e8946",
+  "val_cache_sha256": "5886066170e7aed09f25a9373ec6fa0f9a8e52454e78cbece63808300c1ba853",
+  "models": {
+    "A/seed_42": "1368bba7cc8d1dea4b5471bde56527c54c46d155f79a04758ae431f7ac200d79",
+    "A/seed_43": "bf39bd3ab125f0635eb308c3e58f53e144c2a89d6916c33adf5c21f7a9734e95",
+    "A/seed_44": "3e903b8c38615319263bb577a94ca047b6f28d833775b8e3a2ad0ad21d648a79",
+    "B/seed_42": "3a578de7a9f5d47febdef9e1b384c4995ef4e0496ad3dad10d4132da213fd4b8",
+    "B/seed_43": "c6bf2a8e5fb8f67f84e6ba82be41bc750a90bccd56b837114c77155caf9c14ac",
+    "B/seed_44": "a1b148755ce68f7ddebd9470e362337973400982281b0569d35c12f9f4718d1f",
+    "C/seed_42": "c48a7d2a8a151a816e8647990f1b4f0eab2f08b1d243ef19951776ac04152da3",
+    "C/seed_43": "f0b78cad69328a742d26d0c91114e54c9397e75ad296f97b90998f5c1b705997",
+    "C/seed_44": "ea73e1435543d1b16f8c2cdde4abd9da57ce33b9ca88c04092d77fa345c09b9d",
+    "D/seed_42": "95c9aec1b6a4c622dbbaf77cee0e881157ecb0c19c5e810341d848949baf26d9",
+    "D/seed_43": "1f9a3cb9a20e7d092adda75d897612f3c5cfd272f17ae04fb4a5915ca87c5591",
+    "D/seed_44": "c4861c4787f2700bd0554b3235b5f6e72c9817e61ab18dc4080a153854685bc9"
+  },
+  "step2_sha256": {
+    "metrics.csv": "271b8c70f237920fef85f823e606db63e6a37c9c32a279fddccf0331aa328810",
+    "query_ranks.csv": "a4e2ed261dd84ba1cc9d133d71ff7308fc4eeabb6f62ea8dbba8b4dc35d475cf"
+  },
+  "prompt_image_max_abs_diff": {
+    "R0/frozen": 0.0,
+    "A/seed_42": 0.0,
+    "A/seed_43": 0.0,
+    "A/seed_44": 0.0,
+    "B/seed_42": 0.0,
+    "B/seed_43": 0.0,
+    "B/seed_44": 0.0,
+    "C/seed_42": 0.0,
+    "C/seed_43": 0.0,
+    "C/seed_44": 0.0,
+    "D/seed_42": 0.0,
+    "D/seed_43": 0.0,
+    "D/seed_44": 0.0
+  },
+  "feature_max_abs_diff": {
+    "R0/frozen/prompts_1": {
+      "image_feature": 0.0,
+      "text_feature": 2.9802322387695312e-08
+    },
+    "R0/frozen/prompts_5": {
+      "image_feature": 0.0,
+      "text_feature": 4.470348358154297e-08
+    },
+    "A/seed_42/prompts_1": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 5.029141902923584e-07
+    },
+    "A/seed_42/prompts_5": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.1408853828907013e-07
+    },
+    "A/seed_43/prompts_1": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.0547380447387695e-07
+    },
+    "A/seed_43/prompts_5": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 2.4586915969848633e-07
+    },
+    "A/seed_44/prompts_1": {
+      "image_feature": 1.043081283569336e-07,
+      "text_feature": 2.3096799850463867e-07
+    },
+    "A/seed_44/prompts_5": {
+      "image_feature": 1.043081283569336e-07,
+      "text_feature": 2.0116567611694336e-07
+    },
+    "B/seed_42/prompts_1": {
+      "image_feature": 1.341104507446289e-07,
+      "text_feature": 2.952292561531067e-07
+    },
+    "B/seed_42/prompts_5": {
+      "image_feature": 1.341104507446289e-07,
+      "text_feature": 2.980232238769531e-07
+    },
+    "B/seed_43/prompts_1": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.650784492492676e-07
+    },
+    "B/seed_43/prompts_5": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.725290298461914e-07
+    },
+    "B/seed_44/prompts_1": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 2.5797635316848755e-07
+    },
+    "B/seed_44/prompts_5": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 2.4586915969848633e-07
+    },
+    "C/seed_42/prompts_1": {
+      "image_feature": 1.043081283569336e-07,
+      "text_feature": 4.6938657760620117e-07
+    },
+    "C/seed_42/prompts_5": {
+      "image_feature": 1.043081283569336e-07,
+      "text_feature": 4.0978193283081055e-07
+    },
+    "C/seed_43/prompts_1": {
+      "image_feature": 1.4156103134155273e-07,
+      "text_feature": 3.8743019104003906e-07
+    },
+    "C/seed_43/prompts_5": {
+      "image_feature": 1.4156103134155273e-07,
+      "text_feature": 3.073364496231079e-07
+    },
+    "C/seed_44/prompts_1": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 3.427267074584961e-07
+    },
+    "C/seed_44/prompts_5": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 4.1909515857696533e-07
+    },
+    "D/seed_42/prompts_1": {
+      "image_feature": 1.7881393432617188e-07,
+      "text_feature": 4.0978193283081055e-07
+    },
+    "D/seed_42/prompts_5": {
+      "image_feature": 1.7881393432617188e-07,
+      "text_feature": 3.0919909477233887e-07
+    },
+    "D/seed_43/prompts_1": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.948807716369629e-07
+    },
+    "D/seed_43/prompts_5": {
+      "image_feature": 1.1920928955078125e-07,
+      "text_feature": 3.129243850708008e-07
+    },
+    "D/seed_44/prompts_1": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 2.5331974029541016e-07
+    },
+    "D/seed_44/prompts_5": {
+      "image_feature": 1.4901161193847656e-07,
+      "text_feature": 2.086162567138672e-07
+    }
+  },
+  "geometry_max_abs_diff": 1.2293457975903754e-07,
+  "geometry_by_column": {
+    "samples": 0.0,
+    "dimension": 0.0,
+    "alignment_squared_l2": 1.1920928932873665e-07,
+    "paired_cosine_distance": 1.1920928955078125e-07,
+    "modality_gap": 1.1920928977282585e-07,
+    "uniformity_pairs": 0.0,
+    "geometry_seed": 0.0,
+    "image_uniformity": 1.2293457975903754e-07,
+    "image_energy_top10": 2.1180847076252007e-09,
+    "image_energy_top50": 9.093019670558533e-10,
+    "image_dimensions_90": 0.0,
+    "image_mean_dimension_std": 1.323391743413005e-10,
+    "text_uniformity": 1.2014061211325366e-07,
+    "text_energy_top10": 6.771214455802976e-08,
+    "text_energy_top50": 4.141075748975709e-08,
+    "text_dimensions_90": 0.0,
+    "text_mean_dimension_std": 5.521971976896189e-10
+  },
+  "rows": {
+    "geometry_by_seed": 32,
+    "geometry_summary": 12,
+    "shared_private_comparison": 11,
+    "class_distances_by_seed": 418,
+    "class_distances_summary": 154,
+    "h1_class_distance_deltas": 44,
+    "h3_prompt_geometry": 5,
+    "h3_query_distance_rank": 13000,
+    "h3_query_correlation_summary": 15,
+    "geometry_retrieval_aligned": 26,
+    "geometry_retrieval_summary": 10,
+    "svd_curves": 17360,
+    "dimension_std_summary": 64
+  },
+  "checks_passed": true,
+  "checks": [
+    "fixed_val_and_candidate_order",
+    "model_config_and_cache",
+    "prompt_image_identity",
+    "evaluation_features_and_ids",
+    "original_geometry",
+    "query_keys_and_patients",
+    "step2_metrics_from_ranks"
+  ]
+}

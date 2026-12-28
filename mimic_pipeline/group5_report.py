@@ -130,7 +130,7 @@ class Report:
         return json.loads(path.read_text(encoding='utf-8-sig'))
 
     def validate(self):
-        require(len(self.geo) == 13, 'Expected the 13 original Step4 CSV files')
+        require(len(self.geo) == 13, 'Expected the 13 original Step3 CSV files')
         require(self.metrics.split.eq('test').all(), 'Metrics file must contain test only')
         require(len(self.val) == len(self.test) == 500, 'Expected 500 studies in each split')
         require(self.val.split.eq('val').all() and self.test.split.eq('test').all(), 'Index split mismatch')
@@ -144,7 +144,7 @@ class Report:
             require(keep.sum() == reference.positive_samples_mean, f'Label count mismatch: {name}')
         validate_queries(self.queries, self.geo['h3_query_distance_rank'], self.val)
         digest = hashlib.sha256(self.paths['val_queries'].read_bytes()).hexdigest()
-        require(digest == self.audit['step2_sha256']['query_ranks.csv'], 'Step4 query fingerprint mismatch')
+        require(digest == self.audit['step2_sha256']['query_ranks.csv'], 'Step3 query fingerprint mismatch')
         require(len(self.queries) == 26000, 'Expected 26,000 validation direction/query records')
         keys = ['method', 'seed', 'prompts', 'direction', 'query_id']
         joined = self.queries.merge(self.top5, on=keys, validate='one_to_one', suffixes=('_q', '_t'))
@@ -605,7 +605,7 @@ class Report:
         self.make_cases()
         audit = {'input_sha256': self.hashes, 'val_studies': len(self.val), 'test_studies': len(self.test),
                  'val_query_records': len(self.queries), 'paired_prompt_records': len(self.geo['h3_query_distance_rank']),
-                 'checks': ['val/test identity separation', 'Step4 query SHA256', 'all prompt ranks/distances',
+                 'checks': ['val/test identity separation', 'Step3 query SHA256', 'all prompt ranks/distances',
                             'Top5 correspondence', 'test summary means/SD', 'all test contrast point estimates',
                             '1000 valid bootstrap draws per supplied interval', 'geometry means', 'SVD cumulative energy',
                             'per-dimension std matches geometry summary',
@@ -718,8 +718,8 @@ def render_documents(destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--inputs', type=Path, default=ROOT / 'outputs/Step4/report/inputs.json')
-    parser.add_argument('--destination', type=Path, default=ROOT / 'outputs/Step4/report')
+    parser.add_argument('--inputs', type=Path, default=ROOT / 'outputs/Step3/report/inputs.json')
+    parser.add_argument('--destination', type=Path, default=ROOT / 'outputs/Step3/report')
     parser.add_argument('--render-documents', action='store_true',
                         help='Render the two existing report templates without regenerating figures')
     args = parser.parse_args()

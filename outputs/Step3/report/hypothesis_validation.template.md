@@ -34,7 +34,7 @@ B−A整体R@5提升2.30个百分点，高频与低频分别提升4.85、5.56，
 
 **判断：证据不足。** 整体难负例收益在B−A中存在，但高频相对低频的额外收益尚未得到支持。
 
-**对应证据。** 专章第3节与第6.2节；图2—4、图12；结果为outputs/paired.csv（H1）、outputs/Step4/class_distances_summary.csv和h1_class_distance_deltas.csv。
+**对应证据。** 专章第3节与第6.2节；图2—4、图12；结果为outputs/paired.csv（H1）、outputs/Step3/class_distances_summary.csv和h1_class_distance_deltas.csv。
 
 ## 4. H2：共享/私有分支的区分度
 
@@ -50,7 +50,7 @@ C−A的R@5提升1.77个百分点，区间[+0.63, +2.93]；mAP提升约0.98，[+
 
 **判断：普通负例下检索子结论支持，完整H2机制证据不足。** 收益主要体现为C共享空间的相对类别分离改善；配对对齐和私有方差未同时达到预期，D−B也未出现稳定检索收益。
 
-**对应证据。** 专章第4节与第6.3节；图5—8、图13；结果为outputs/paired.csv（H2）、outputs/Step4/shared_private_comparison.csv、geometry_summary.csv、svd_curves.csv和dimension_std_summary.csv；逐维数值见tables/per_dimension_std.csv。
+**对应证据。** 专章第4节与第6.3节；图5—8、图13；结果为outputs/paired.csv（H2）、outputs/Step3/shared_private_comparison.csv、geometry_summary.csv、svd_curves.csv和dimension_std_summary.csv；逐维数值见tables/per_dimension_std.csv。
 
 ## 5. H3：冻结权重的五版本提示集成
 
@@ -66,7 +66,7 @@ R0、A、B、C、D的R@5变化依次为+0.10、−0.10、−0.03、+0.27、+0.03
 
 **判断：证据不足。** 固定五版本下，局部距离与排名存在关联，但整体检索收益不稳定。
 
-**对应证据。** 专章第5节与第6.4节；图9—10、图14；结果为outputs/paired.csv（H3）、outputs/Step4/h3_prompt_geometry.csv、h3_query_distance_rank.csv和h3_query_correlation_summary.csv。
+**对应证据。** 专章第5节与第6.4节；图9—10、图14；结果为outputs/paired.csv（H3）、outputs/Step3/h3_prompt_geometry.csv、h3_query_distance_rank.csv和h3_query_correlation_summary.csv。
 
 ## 6. 结果索引
 

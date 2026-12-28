@@ -4,7 +4,9 @@
 
 ## 第五组 · 表征空间分析与假设校验
 
-交付位于 `outputs/Step3/report/`：`representation_analysis.docx` 为第五组完整分析专章，`hypothesis_validation.docx` 为假设校验，均附 Markdown。内容覆盖几何指标、五病种与频数组距离、共享/私有方差、SVD、联合降维及三个同查询案例；`figures/`、`tables/` 和 `case_evidence.json` 为配套附件。
+第五组 A、B 的产物统一存放于 `outputs/Step4/`：根目录保留 A 的量化结果与审计记录，`report/` 存放 B 的两份文档及配套图表。课程中的 Step 3 表征分析编号不变，仅调整产物目录。
+
+交付位于 `outputs/Step4/report/`：`representation_analysis.docx` 为第五组完整分析专章，`hypothesis_validation.docx` 为假设校验，均附 Markdown。内容覆盖几何指标、五病种与频数组距离、共享/私有方差、SVD、联合降维及三个同查询案例；`figures/`、`tables/` 和 `case_evidence.json` 为配套附件。
 
 报告生成使用 Python 3.11/3.12、`requirements-group5-report.txt` 和 Noto Sans CJK 中文字体。`inputs.json` 映射几何结果、逐维标准差、val 查询和 test 统计的实际文件路径。
 
@@ -15,7 +17,7 @@ python -m mimic_pipeline.group5_report --render-documents
 python -m unittest discover -s tests -p 'test_group5_report.py' -v
 ```
 
-第一条生成命令仅写入报告子目录，不覆盖 Step3 原始 CSV 或旧几何图；第二条将该目录中的两份 `*.template.md` 与自动生成的数值表合成为 Markdown/Word。本次按用户明确要求，将 `outputs/Step3/report/` 的文档、模板、图表与病例附件一并纳入 Git；不改变其他输出目录的忽略规则，病例材料仍仅限获授权成员使用。可用 `--inputs` 和 `--destination` 显式指定输入映射与报告目录。
+第一条生成命令仅写入报告子目录，不覆盖 Step4 原始 CSV 或旧几何图；第二条将该目录中的两份 `*.template.md` 与自动生成的数值表合成为 Markdown/Word。本次按用户明确要求，将 `outputs/Step4/report/` 的文档、模板、图表与病例附件一并纳入 Git；不改变其他输出目录的忽略规则，病例材料仍仅限获授权成员使用。可用 `--inputs` 和 `--destination` 显式指定输入映射与报告目录。
 
 ## 便携包使用方法
 

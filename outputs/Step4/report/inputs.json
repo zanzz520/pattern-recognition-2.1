@@ -1,5 +1,5 @@
 {
-  "geometry": "outputs/Step3",
+  "geometry": "outputs/Step4",
   "old_geometry": "outputs/Step1/geometry",
   "val_index": "outputs/indices/val.csv",
   "test_index": "outputs/indices/test.csv",

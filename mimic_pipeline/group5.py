@@ -307,7 +307,7 @@ def compute(c, cache, masks, audit, source):
 
 def generate(c):
     root = ROOT / 'outputs' / 'Step2' / 'val'
-    dest = ROOT / 'outputs' / 'Step3'
+    dest = ROOT / 'outputs' / 'Step4'
     with Runtime() as timer:
         start = time.process_time()
         if c['geometry']['split'] != 'val':

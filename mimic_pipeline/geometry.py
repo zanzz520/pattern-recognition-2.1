@@ -92,7 +92,7 @@ def main():
     p.add_argument('--seed',type=int,choices=[42,43,44])
     p.add_argument('--device',choices=['cuda','cpu'])
     p.add_argument('--skip-visualization',action='store_true')
-    p.add_argument('--group5', action='store_true', help='Run complete fixed-val Step 3 tables on CPU')
+    p.add_argument('--group5', action='store_true', help='Run complete fixed-val Group 5 tables on CPU into outputs/Step4')
     args=p.parse_args();c=load_config(args.config);seed_all(c['seed'])
     if c['geometry']['split']!='val':raise ValueError('Geometry comparisons must use the fixed val set')
     if args.group5:

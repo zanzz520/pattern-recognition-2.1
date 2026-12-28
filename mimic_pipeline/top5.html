@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双向 Top 5 · MedCLIP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f40;background:#f0f4f5;font:15px/1.6 "Microsoft YaHei",sans-serif}main,header>div{max-width:1460px;margin:auto;padding:18px 3vw}header{background:#112f40;color:white}header a{color:#92e5d1;float:right}h1{font-size:24px;margin:4px 0}small,.minor{color:#506879;font-size:13px}header small{color:#a5dcd8;letter-spacing:2px}a{color:#05675f;text-decoration:none}button,select{font:inherit;border:1px solid #c9d5d9;padding:7px 11px;border-radius:7px;background:white;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#008675}.active{background:#076a61;color:white;border-color:#076a61}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}nav{margin:0 0 14px}label{display:flex;align-items:center;gap:6px}#study{max-width:230px}.row{justify-content:space-between}article,.panel{background:white;border-radius:12px;padding:16px;min-width:0;border:1px solid #dbe5e7}.panel{margin-bottom:14px}h2,h3,p{margin:0 0 8px}h2{font-size:19px}h3{font-size:16px}.report{white-space:pre-line;overflow-wrap:anywhere;font:16px/1.52 Georgia,serif}strong,.rank{font-variant-numeric:tabular-nums}.rank{font-size:19px;color:#0a6b60}.badge{font-size:13px;padding:3px 9px;background:#e8f4f1;color:#075c52;border-radius:5px}.miss{background:#fff1e3;color:#954516}.hit{border:2px solid #008a72;background:#f3fffb}img{display:block;width:100%;height:100%;object-fit:contain;background:#0d202b;border-radius:6px}.film{display:block;aspect-ratio:1;margin:8px 0}#layout.i{display:grid;grid-template-columns:32% 1fr;gap:16px}#layout.i .panel{position:sticky;top:12px;align-self:start;max-height:94vh;overflow:auto}.i article{margin-bottom:10px}.t #matches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.t article{padding:10px}.t .panel{display:grid;grid-template-columns:170px 1fr;gap:20px}.t .panel .film{margin:0}.t .report{max-height:220px;overflow:auto}summary{cursor:pointer;color:#11695e}#ranks{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0}#ranks b{border-bottom:2px solid #77bdae}#hint{margin:14px 0 0;padding:10px 14px;border-left:4px solid #dc985c;background:#fff8ef}#hint:empty{display:none}.fine{font-size:13px;color:#506879;margin:12px 0}button:focus-visible{outline:3px solid orange}
+@media(max-width:920px){#layout.i{display:block}#layout.i .panel{position:static;max-height:none}.i .film{max-width:360px;margin:auto}.t #matches{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.t #matches,.t .panel{grid-template-columns:1fr}.t .panel .film{width:180px}}
+@media print{nav,header a{display:none}#layout.i .panel{position:static;max-height:none}.report{max-height:none!important}article{break-inside:avoid}}
+</style>
+<header><div><a href="index.html">← 实验报告</a><small>MEDCLIP　 /　 STEP 02　 /　 <span id="split"></span></small><h1>双向检索 · Top 5</h1></div></header>
+<main>
+<nav><button id="I2T">图搜文 I2T</button><button id="T2I">文搜图 T2I</button>
+<label>方法<select id="method"><option>R0</option><option>A</option><option selected>B</option><option>C</option><option>D</option></select></label>
+<label>种子<select id="seed"><option>42</option><option>43</option><option>44</option></select></label>
+<label>文本<select id="prompts"><option value="1">原文</option><option value="5">五版本集成</option></select></label></nav>
+<nav><label>查询<select id="study"></select></label><button id="prev">上一例</button><button id="next">下一例</button>
+<button id="one">看第 1 名命中</button><button id="near">看第 2–5 名命中</button><button id="out">看前五未命中</button><span id="counts" class="minor"></span></nav>
+<div class="panel"><div class="row"><h2 id="title"></h2><strong id="rank"></strong></div><div id="ranks"></div><div id="hint"></div></div>
+<div id="layout"><div class="panel" id="query"></div><div id="matches"></div></div>
+<div class="fine">同一检查为唯一正确项。分数为余弦相似度，显示值四舍五入，同分按固定候选顺序排序。五版本模式展示原始正文，用原文与四种前缀的归一化向量集成检索。胸片可点击放大。仅限授权工作区使用。</div></main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent);
+const $=id=>document.getElementById(id), docs=data.docs, all=data.runs;
+const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const text=i=>'<div class="report">'+esc(docs[i].report)+'</div>';
+const film=i=>docs[i].url?'<a class="film" href="'+docs[i].url+'" target="_blank" rel="noopener"><img alt="胸片 '+docs[i].id+'" src="'+docs[i].url+'"></a>':'未提供胸片';
+const description=i=>'<div class="minor">检查 '+docs[i].id+' · '+docs[i].tags+'</div>';
+const settings=new URLSearchParams(location.search);
+let dir=settings.get('dir')==='T2I'?'T2I':'I2T';
+$('split').textContent=data.split;
+docs.forEach((d,i)=>$('study').add(new Option(String(i+1).padStart(3,'0')+' · '+d.id+(d.case?' · 案例 '+d.case:''),i)));
+const initial=docs.findIndex(d=>String(d.id)===settings.get('id'));
+$('study').selectedIndex=initial>=0?initial:data.start[dir];
+function run(m=$('method').value){return all[[m,m==='R0'?0:$('seed').value,$('prompts').value,dir].join('_')]}
+function draw(){
+ const i=$('study').selectedIndex, list=run(), [rank,truth,hits]=list[i], isImage=dir==='I2T';
+ $('seed').disabled=$('method').value==='R0';
+ for(const k of ['I2T','T2I']){$(k).classList.toggle('active',k===dir);$(k).setAttribute('aria-pressed',k===dir)}
+ $('title').textContent=(isImage?'图搜文':'文搜图')+'  /  检查 '+docs[i].id+'  ·  '+$('method').value;
+ $('rank').className='badge'+(rank>5?' miss':'');
+ $('rank').textContent='正确项 #'+rank+' / '+docs.length+'　余弦 '+truth.toFixed(6);
+ $('counts').textContent='当前设置前五命中 '+list.filter(a=>a[0]<=5).length+' / '+docs.length;
+ $('ranks').innerHTML='同一查询的正确名次　'+['R0','A','B','C','D'].map(m=>'<b>'+m+'　#'+run(m)[i][0]+'</b>').join('');
+ $('hint').textContent=isImage&&$('method').value==='B'&&$('seed').value==='42'&&$('prompts').value==='1'&&docs[i].note?'案例 '+docs[i].case+' · '+docs[i].note:'';
+ $('layout').className=isImage?'i':'t';
+ $('query').innerHTML=isImage?'<h3>查询胸片</h3>'+film(i)+description(i)+'<hr><h3>正确报告</h3>'+text(i):'<div>'+film(i)+'<small>正确胸片 · #'+rank+'</small></div><div><h3>查询报告</h3>'+text(i)+description(i)+'</div>';
+ $('matches').innerHTML=hits.map(([j,score],k)=>'<article class="'+(i===j?'hit':'')+'"><div class="row"><b class="rank">#'+(k+1)+'</b>'+(i===j?'<b class="badge">正确配对</b>':'')+'<strong>'+score.toFixed(6)+'</strong></div>'+(isImage?description(j)+text(j):film(j)+description(j)+'<details><summary>查看配对报告</summary>'+text(j)+'</details>')+'</article>').join('');
+}
+function move(n){$('study').selectedIndex=($('study').selectedIndex+n+docs.length)%docs.length;draw()}
+for(const k of ['I2T','T2I'])$(k).onclick=()=>{dir=k;draw()};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+for(const [k,f] of [['one',r=>r===1],['near',r=>r>1&&r<=5],['out',r=>r>5]]){
+ $(k).onclick=()=>{const list=run();for(let t=1;t<=docs.length;t++)if(f(list[($('study').selectedIndex+t)%docs.length][0]))return move(t);$('counts').textContent='当前设置无此类样本'}
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);draw();
+</script></html>
